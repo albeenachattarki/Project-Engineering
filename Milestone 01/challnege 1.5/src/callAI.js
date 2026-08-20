@@ -23,6 +23,18 @@ async function callAI(systemPrompt, userCode) {
         }
     );
 
+    const usage = response.data.usage || {};
+    const promptTokens = usage.prompt_tokens || 0;
+    const completionTokens = usage.completion_tokens || 0;
+    const totalTokens = usage.total_tokens || promptTokens + completionTokens;
+    const cost =
+        (promptTokens * 0.0000025) +
+        (completionTokens * 0.00001);
+
+    console.log(
+        `[TOKEN LOG] prompt_tokens: ${promptTokens} | completion_tokens: ${completionTokens} | total: ${totalTokens} | est_cost_usd: $${cost.toFixed(4)}`
+    );
+
     return response.data.choices[0].message.content;
 }
 
