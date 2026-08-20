@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A focused learning bug log for capturing debugging breakthroughs." />
+    <title>Buglight — Learning Bug Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./"><span class="brand-mark">✦</span> buglight</a>
+        <span class="eyebrow">PERSONAL DEBUGGING JOURNAL</span>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow accent">BUILD YOUR MEMORY</p>
+          <h1>Make every bug<br /><em>pay rent.</em></h1>
+          <p class="hero-copy">Capture the confusing moments, keep the fixes close, and turn yesterday’s blockers into tomorrow’s shortcuts.</p>
+        </div>
+        <div class="hero-note"><span>01</span><p>A searchable record of the problems you actually solved.</p></div>
+      </section>
+
+      <section class="workspace" aria-label="Learning bug log">
+        <div class="form-panel">
+          <div class="section-heading"><span class="step">01</span><div><p class="eyebrow">ADD TO THE LOG</p><h2 id="form-title">New bug</h2></div></div>
+          <form id="bug-form" novalidate>
+            <input type="hidden" id="bug-id" />
+            <label for="title">What went wrong? <span>*</span></label>
+            <input id="title" name="title" maxlength="120" placeholder="e.g. CORS blocked my local request" required />
+            <label for="context">The context <span>*</span></label>
+            <textarea id="context" name="context" rows="4" maxlength="1000" placeholder="Where did it happen? What did you expect instead?" required></textarea>
+            <label for="solution">The fix <small>(optional)</small></label>
+            <textarea id="solution" name="solution" rows="4" maxlength="2000" placeholder="What finally made it click?"></textarea>
+            <label class="toggle-row" for="status"><input id="status" type="checkbox" /> <span class="toggle"></span> Mark as solved</label>
+            <div class="form-actions"><button class="button primary" type="submit" id="submit-button">Save bug <span>↗</span></button><button class="button ghost hidden" type="button" id="cancel-button">Cancel edit</button></div>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+        </div>
+
+        <div class="list-panel">
+          <div class="list-header"><div class="section-heading"><span class="step">02</span><div><p class="eyebrow">YOUR MEMORY BANK</p><h2>Logged bugs <span class="count" id="bug-count">0</span></h2></div></div><button class="refresh" id="refresh-button" type="button" title="Refresh bugs">↻</button></div>
+          <div class="state" id="loading-state">Loading your log<span class="dots">...</span></div>
+          <div class="state hidden" id="empty-state"><strong>No bugs logged yet.</strong><br />The next confusing moment is worth keeping.</div>
+          <div class="state error hidden" id="error-state"></div>
+          <div class="bug-list" id="bug-list"></div>
+        </div>
+      </section>
+
+      <footer><span>BUGLIGHT / CHALLENGE 09</span><span>Keep learning in public.</span></footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
